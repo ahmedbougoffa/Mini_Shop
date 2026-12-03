@@ -252,6 +252,28 @@ document.addEventListener("click", event => {
         }, 2000);
     }
 });
+// Back to top button
+const backToTop = document.createElement("button");
+
+backToTop.className = "back-to-top";
+backToTop.textContent = "↑";
+backToTop.title = "Back to top";
+
+document.body.appendChild(backToTop);
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+        backToTop.classList.add("show");
+    } else {
+        backToTop.classList.remove("show");
+    }
+});
+
+backToTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 // Product sorting by price
 const sortSelect = document.getElementById("product-sort");
 const productGrid = document.querySelector(".product-grid");
