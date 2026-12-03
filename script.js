@@ -145,6 +145,8 @@ function updateCart() {
     );
 
     cartCount.textContent = totalItems;
+  cartCount.textContent = totalItems;
+  cartCount.style.display = totalItems === 0 ? "none" : "inline";
 
     cartItemsContainer.innerHTML = "";
 
@@ -238,4 +240,68 @@ searchInput.addEventListener("input", () => {
             ? "block"
             : "none";
     });
+    card.style.display = productName.includes(searchValue) ? "block" : "none";
+  });
+});
+// Cart notification
+const cartToast = document.createElement("div");
+cartToast.className = "cart-toast";
+cartToast.textContent = "✓ Added to cart!";
+document.body.appendChild(cartToast);
+
+let toastTimeout;
+
+document.addEventListener("click", event => {
+    if (event.target.closest(".add-cart-btn")) {
+        cartToast.classList.add("show");
+
+        clearTimeout(toastTimeout);
+
+        toastTimeout = setTimeout(() => {
+            cartToast.classList.remove("show");
+        }, 2000);
+    }
+});
+// Back to top button
+const backToTop = document.createElement("button");
+
+backToTop.className = "back-to-top";
+backToTop.textContent = "↑";
+backToTop.title = "Back to top";
+
+document.body.appendChild(backToTop);
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+        backToTop.classList.add("show");
+    } else {
+        backToTop.classList.remove("show");
+    }
+});
+
+backToTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+// Product sorting by price
+const sortSelect = document.getElementById("product-sort");
+const productGrid = document.querySelector(".product-grid");
+const originalOrder = Array.from(productGrid.children);
+
+function getPrice(card) {
+  const priceText = card.querySelector(".product-price").textContent;
+  return parseFloat(priceText.replace("$", ""));
+}
+
+sortSelect.addEventListener("change", () => {
+  const cards = [...originalOrder];
+
+  if (sortSelect.value === "asc") {
+    cards.sort((a, b) => getPrice(a) - getPrice(b));
+  } else if (sortSelect.value === "desc") {
+    cards.sort((a, b) => getPrice(b) - getPrice(a));
+  }
+
+  cards.forEach((card) => productGrid.appendChild(card));
 });
